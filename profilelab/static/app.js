@@ -87,8 +87,8 @@ async function parse(){
   reset();
   const current = version;
   const body = pdf ? file : $('resume').value.trim();
-  if(!body || (pdf && (!body.size || body.size>5242880))) {
-    $('error').textContent = pdf ? 'Choose a non-empty PDF up to 5 MB.' : 'Paste a résumé or load the example.';
+  if(!body || (pdf && (!body.size || body.size>4194304))) {
+    $('error').textContent = pdf ? 'Choose a non-empty PDF up to 4 MB.' : 'Paste a résumé or load the example.';
     return;
   }
   $('parse').disabled = true;
@@ -100,7 +100,7 @@ async function parse(){
     if(!response.ok) $('error').textContent = data.detail;
     else render(data);
   }catch{
-    if(current===version) $('error').textContent = 'Check that the Python server is running.';
+    if(current===version) $('error').textContent = 'The server could not process this request. Please try again.';
   }finally{
     if(current===version){
       $('parse').disabled = false;
