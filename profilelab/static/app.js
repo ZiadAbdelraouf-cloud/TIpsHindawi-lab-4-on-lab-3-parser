@@ -24,7 +24,7 @@ function reset(){
   $('parse').textContent = 'Parse résumé  →';
   $('result').hidden = false;
   $('result').replaceChildren();
-  add($('result'),'div','Your profile will appear here after parsing.','empty');
+  add($('result'),'div','Start with the name and email. Use Load example to see the section headings.','empty');
   $('toggle').disabled = true;
   $('toggle').textContent = 'View JSON';
   $('download').hidden = $('json').hidden = true;
@@ -49,6 +49,7 @@ $('clear').onclick = () => {
   file = null;
   $('file').value = $('resume').value = '';
   reset();
+  $(pdf ? 'drop' : 'resume').focus();
 };
 $('drop').onclick = () => $('file').click();
 $('drop').ondragover = e => e.preventDefault();
@@ -87,6 +88,10 @@ async function parse(){
   reset();
   const current = version;
   const body = pdf ? file : $('resume').value.trim();
+  if(pdf && body && !/\.pdf$/i.test(body.name)){
+    $('error').textContent = 'Choose a file with a .pdf extension.';
+    return;
+  }
   if(!body || (pdf && (!body.size || body.size>4194304))) {
     $('error').textContent = pdf ? 'Choose a non-empty PDF up to 4 MB.' : 'Paste a résumé or load the example.';
     return;
@@ -110,6 +115,8 @@ async function parse(){
 }
 $('parse').onclick = parse;
 $('sample').onclick = () => {
+  file = null;
+  $('file').value = '';
   $('resume').value = example;
   mode(false);
   parse();
