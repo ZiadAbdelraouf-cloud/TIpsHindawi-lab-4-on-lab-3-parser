@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProfileLab · Résumé parser</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body><header><nav><strong><i>≋</i>ProfileLab</strong><small>LAB 03 &nbsp; / &nbsp; HUMAN RESOURCES</small></nav></header>
+<main><h1>Résumé parser</h1><p>Turn a résumé into a structured candidate profile.</p>
+<div class="grid"><section><div class="row"><h2>Résumé input</h2><button id="clear">Clear</button></div>
+<div class="tabs"><button id="paste" aria-pressed="true">Paste text</button><button id="upload" aria-pressed="false">Upload PDF</button></div>
+<textarea aria-label="Résumé text" id="resume" spellcheck="false" placeholder="Paste your résumé here…"></textarea>
+<button id="drop" hidden><b id="filename">Drop a PDF here or click to browse</b><br>Text-based PDF · 5 MB · 20 pages max</button><input hidden type="file" id="file" accept=".pdf,application/pdf">
+<div class="row hint"><span id="count"></span><button id="sample">Load example</button></div>
+<button id="parse">Parse résumé &nbsp; →</button><div id="error" role="alert"></div>
+</section><section><div class="row"><h2>Candidate profile</h2><button id="toggle" disabled>View JSON</button></div>
+<div id="result" aria-live="polite"></div><pre hidden id="json"></pre>
+<a hidden id="download" download="candidate.json">↓ &nbsp; Download JSON</a></section></div>
+<footer>Processed locally &nbsp; · &nbsp; Résumés are not saved by the server</footer></main></body></html>
