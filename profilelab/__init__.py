@@ -1,0 +1,1 @@
+"""ProfileLab résumé parser application."""
