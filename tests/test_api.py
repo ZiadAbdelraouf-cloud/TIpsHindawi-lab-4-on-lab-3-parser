@@ -26,6 +26,16 @@ async def test():
         for invalid in ["", "missing email", "Ali a@example.org\nEducation: unknown"]:
             assert (await send(invalid)).status_code == 422
         assert (await send(b"bad", "application/pdf")).status_code == 422
+        broken = await send(b"%PDF-1.4\ntruncated", "application/pdf")
+        assert broken.status_code == 422 and "Could not read this PDF" in broken.json()["detail"]
+        assert (await send(b"%PDF-" + b"x" * (4 * 1024 * 1024), "application/pdf")).status_code == 413
+        lab = await send("Nour Ali | nour@example.com\nEducation: BSc Computer Science, Cairo University, 2025\nSkills: Python, SQL, Excel\nExperience: Data Analyst at Nile Labs (2025–Present)")
+        assert lab.json() == {
+            "full_name": "Nour Ali", "email": "nour@example.com",
+            "education": [{"degree": "BSc Computer Science", "institution": "Cairo University", "year": 2025}],
+            "skills": ["Python", "SQL", "Excel"],
+            "experience": [{"role": "Data Analyst", "company": "Nile Labs", "years": "2025–Present"}],
+        }
         assert (await send("x"*100001)).status_code == 413
         assert (await send("x", "image/png")).status_code == 415
         print("Passed assets, sample, section CV, invalid inputs, size and media checks.")
