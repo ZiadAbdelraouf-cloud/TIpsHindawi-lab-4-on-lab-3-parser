@@ -1,6 +1,10 @@
 # ProfileLab
 
-ProfileLab is a local web application that extracts structured candidate information from résumé text or text-based PDF files. It runs directly with Python and Uvicorn; Docker and cloud services are not required.
+[**Open ProfileLab in your browser**](https://profilelab-ziad.vercel.app/)
+
+The live demo sends résumés to the server for parsing. Use sample data or run locally for private documents.
+
+ProfileLab is a web application that extracts structured candidate information from résumé text or text-based PDF files. It runs directly with Python and Uvicorn; Docker and cloud services are not required.
 
 ## Features
 
@@ -8,7 +12,7 @@ ProfileLab is a local web application that extracts structured candidate informa
 - Parse UTF-8 résumé text and text-based PDFs
 - Return validated JSON through a FastAPI endpoint
 - Review and download parsed profile data in the browser
-- Run entirely on `localhost`
+- Run on Vercel or locally on `localhost`
 - Store no candidate profiles on disk
 
 ## Project structure
@@ -82,7 +86,7 @@ Experience: Data Analyst at Nile Labs (2025–Present)
 Accepts:
 
 - `text/plain` bodies up to 100 KB
-- `application/pdf` bodies up to 5 MB
+- `application/pdf` bodies up to 4 MB
 
 PDF files must be text-based, unencrypted, and no longer than 20 pages. Scanned documents require OCR.
 
