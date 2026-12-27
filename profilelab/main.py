@@ -35,8 +35,8 @@ async def parse(request: Request):
     body = bytearray()
     async for block in request.stream():
         body.extend(block)
-        if len(body) > (5 * 1024 * 1024 if pdf else 100000):
-            raise HTTPException(413, "Limit PDFs to 5 MB and text to 100 KB.")
+        if len(body) > (4 * 1024 * 1024 if pdf else 100000):
+            raise HTTPException(413, "Limit PDFs to 4 MB and text to 100 KB.")
     if pdf and not body.startswith(b"%PDF-"):
         raise HTTPException(422, "Choose a valid PDF file.")
     try:
