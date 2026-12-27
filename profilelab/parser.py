@@ -221,8 +221,13 @@ def parse_cv_text(text: str) -> CandidateProfile:
 
 def parse_resume_pdf(pdf_bytes: bytes) -> CandidateProfile:
     from pypdf import PdfReader
-    reader = PdfReader(BytesIO(pdf_bytes))
-    if reader.is_encrypted or len(reader.pages) > 20:
-        raise ValueError("Use an unencrypted PDF with up to 20 pages.")
-    text = "\n".join(page.extract_text(extraction_mode="layout") or "" for page in reader.pages)
+    from pypdf.errors import PdfReadError
+
+    try:
+        reader = PdfReader(BytesIO(pdf_bytes))
+        if reader.is_encrypted or len(reader.pages) > 20:
+            raise ValueError("Use an unencrypted PDF with up to 20 pages.")
+        text = "\n".join(page.extract_text(extraction_mode="layout") or "" for page in reader.pages)
+    except PdfReadError as error:
+        raise ValueError("Could not read this PDF. Export a new PDF or paste the résumé text.") from error
     return parse_cv_text(text)
